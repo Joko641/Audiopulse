@@ -906,77 +906,65 @@ self.addEventListener('fetch', (event) => {
       let analyser = null;
       let pipWindowRef = null;
       let canvasPipVideo = null;
+      let wakeLock = null;
+      let shouldKeepPlaying = false;
 
-      function showToast(message, type = 'info') {
-        const container = document.getElementById('toast-container');
-        const el = document.createElement('div');
-        const cls =
-          type === 'error'
-            ? 'border-rose-500/35 bg-rose-50/95 text-rose-900'
-            : type === 'success'
-            ? 'border-emerald-500/35 bg-emerald-50/95 text-emerald-900'
-            : 'border-white/90 bg-white/90 text-slate-900';
-        el.className = `px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-xl text-sm font-medium ${cls}`;
-        el.textContent = message;
-        container.appendChild(el);
-        setTimeout(() => el.remove(), 3000);
-      }
-
-      function openDB() {
-        return new Promise((resolve, reject) => {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            if (!req.result.objectStoreNames.contains(DB_STORE)) {
-              req.result.createObjectStore(DB_STORE, { keyPath: 'id' });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      async function saveAudioBlob(id, blob) {
-        const db = await openDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, 'readwrite');
-          tx.objectStore(DB_STORE).put({ id, blob });
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
-      async function getAudioBlob(id) {
-        const db = await openDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, 'readonly');
-          const req = tx.objectStore(DB_STORE).get(id);
-          req.onsuccess = () => resolve(req.result ? req.result.blob : null);
-          req.onerror = () => reject(req.error);
-        });
-      }
-
-      async function deleteAudioBlob(id) {
-        const db = await openDB();
-        return new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, 'readwrite');
-          tx.objectStore(DB_STORE).delete(id);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      }
-
-      function persistMeta() {
+      async function requestWakeLock() {
+        if (!('wakeLock' in navigator) || wakeLock) return;
         try {
-          localStorage.setItem(
-            STORAGE_META_KEY,
-            JSON.stringify({
-              tracks: state.tracks,
-              playlists: state.playlists,
-              shuffle: state.shuffle,
-              repeat: state.repeat,
-              currentTrackId: state.currentTrackId,
-            })
-          );
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => { wakeLock = null; });
+        } catch (_) {}
+      }
+
+      function releaseWakeLock() {
+        if (!wakeLock) return;
+        try { wakeLock.release(); } catch (_) {}
+        wakeLock = null;
+      }
+
+      function registerMediaSession(track) {
+        if (!('mediaSession' in navigator) || !track) return;
+        try {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: track.title,
+            artist: track.artist,
+            album: track.playlist,
+            artwork: [
+              { src: svgToDataUri(buildMusicPulseSvgMarkup(192, 42)), sizes: '192x192', type: 'image/svg+xml' },
+              { src: svgToDataUri(buildMusicPulseSvgMarkup(512, 112)), sizes: '512x512', type: 'image/svg+xml' },
+            ],
+          });
+          navigator.mediaSession.setActionHandler('play', () => {
+            shouldKeepPlaying = true;
+            audioEl.play().catch(() => {});
+          });
+          navigator.mediaSession.setActionHandler('pause', () => {
+            shouldKeepPlaying = false;
+            audioEl.pause();
+          });
+          navigator.mediaSession.setActionHandler('stop', () => {
+            shouldKeepPlaying = false;
+            audioEl.pause();
+            audioEl.currentTime = 0;
+          });
+          navigator.mediaSession.setActionHandler('nexttrack', playNext);
+          navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+          navigator.mediaSession.setActionHandler('seekbackward', (details) => {
+            const offset = details.seekOffset || 10;
+            audioEl.currentTime = Math.max(0, audioEl.currentTime - offset);
+          });
+          navigator.mediaSession.setActionHandler('seekforward', (details) => {
+            const offset = details.seekOffset || 10;
+            if (Number.isFinite(audioEl.duration)) {
+              audioEl.currentTime = Math.min(audioEl.duration, audioEl.currentTime + offset);
+            }
+          });
+          navigator.mediaSession.setActionHandler('seekto', (details) => {
+            if (typeof details.seekTime === 'number' && Number.isFinite(audioEl.duration)) {
+              audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, details.seekTime));
+            }
+          });
         } catch (_) {}
       }
 
@@ -1263,7 +1251,13 @@ self.addEventListener('fetch', (event) => {
         if (!track) return;
         if (Array.isArray(customQueue) && customQueue.length) state.queueIds = customQueue;
         if (state.currentTrackId === trackId && audioEl.src) {
-          audioEl.paused ? audioEl.play() : audioEl.pause();
+          if (audioEl.paused) {
+            shouldKeepPlaying = true;
+            audioEl.play().catch(() => {});
+          } else {
+            shouldKeepPlaying = false;
+            audioEl.pause();
+          }
           return;
         }
         const blob = await getAudioBlob(trackId);
@@ -1271,32 +1265,12 @@ self.addEventListener('fetch', (event) => {
         let url = state.blobUrlCache.get(trackId);
         if (!url) { url = URL.createObjectURL(blob); state.blobUrlCache.set(trackId, url); }
         state.currentTrackId = trackId;
+        shouldKeepPlaying = true;
         audioEl.src = url;
         setupAnalyser();
         if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
         await audioEl.play().catch(() => {});
-        if ('mediaSession' in navigator) {
-          try {
-            navigator.mediaSession.metadata = new MediaMetadata({
-              title: track.title,
-              artist: track.artist,
-              album: track.playlist,
-              artwork: [
-                { src: svgToDataUri(buildMusicPulseSvgMarkup(192, 42)), sizes: '192x192', type: 'image/svg+xml' },
-                { src: svgToDataUri(buildMusicPulseSvgMarkup(512, 112)), sizes: '512x512', type: 'image/svg+xml' },
-              ],
-            });
-            navigator.mediaSession.setActionHandler('play', () => audioEl.play());
-            navigator.mediaSession.setActionHandler('pause', () => audioEl.pause());
-            navigator.mediaSession.setActionHandler('nexttrack', playNext);
-            navigator.mediaSession.setActionHandler('previoustrack', playPrev);
-            navigator.mediaSession.setActionHandler('seekto', (details) => {
-              if (typeof details.seekTime === 'number' && Number.isFinite(audioEl.duration)) {
-                audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, details.seekTime));
-              }
-            });
-          } catch (_) {}
-        }
+        registerMediaSession(track);
         persistMeta();
         syncPlayerUI();
         renderLibrary();
@@ -1403,20 +1377,22 @@ self.addEventListener('fetch', (event) => {
         syncPlayerUI();
       }
 
-      // Drag PiP flottant
-      (function () {
-        const box = document.getElementById('floating-pip');
-        const h = document.getElementById('floating-pip-drag');
-        let drag = false, ox = 0, oy = 0;
-        h.addEventListener('pointerdown', (e) => { drag = true; const r = box.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; box.style.right = 'auto'; box.style.bottom = 'auto'; });
-        window.addEventListener('pointermove', (e) => { if (!drag) return; box.style.left = `${Math.max(8, e.clientX - ox)}px`; box.style.top = `${Math.max(8, e.clientY - oy)}px`; });
-        window.addEventListener('pointerup', () => { drag = false; });
-      })();
-
       function bindEvents() {
-        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-          const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-          applyTheme(next);
+        audioEl.addEventListener('play', () => {
+          state.isPlaying = true;
+          shouldKeepPlaying = true;
+          requestWakeLock();
+          const curTrack = state.tracks.find((t) => t.id === state.currentTrackId);
+          if (curTrack) registerMediaSession(curTrack);
+          syncPlayerUI();
+          renderLibrary();
+        });
+        audioEl.addEventListener('pause', () => {
+          state.isPlaying = false;
+          if (document.visibilityState === 'visible') shouldKeepPlaying = false;
+          releaseWakeLock();
+          syncPlayerUI();
+          renderLibrary();
         });
 
         document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -1470,11 +1446,17 @@ self.addEventListener('fetch', (event) => {
         });
         audioEl.addEventListener('ended', () => { if (state.repeat === 'one') { audioEl.currentTime = 0; audioEl.play(); } else playNext(); });
         document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible' && state.isPlaying && audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
           if (document.visibilityState === 'visible') {
+            if (state.isPlaying && audioCtx && audioCtx.state === 'suspended') {
+              audioCtx.resume().catch(() => {});
+            }
+            if (shouldKeepPlaying && audioEl.src && audioEl.paused) {
+              audioEl.play().catch(() => {});
+            }
             updateAllPills();
+          } else if (shouldKeepPlaying && audioEl.src && audioEl.paused) {
+            // Tente de maintenir la lecture si le navigateur la met en pause lors du changement d'app / verrouillage
+            audioEl.play().catch(() => {});
           }
         });
 
