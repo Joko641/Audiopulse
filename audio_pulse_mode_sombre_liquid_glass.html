@@ -1,0 +1,1475 @@
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef3fb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Audio pulse" />
+  <meta name="application-name" content="Audio pulse" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Audio pulse</title>
+
+  <!-- Logo / Icône musique unifié (onglet navigateur, Microsoft Edge et écran d'accueil) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Audio pulse" />
+  <meta name="application-name" content="Audio pulse" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Audio pulse</title>
+
+  <!-- Logo / Icône musique unifié (onglet navigateur, Microsoft Edge et écran d'accueil) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Audio pulse" />
+  <link
+    id="apple-touch-icon-link"
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230b1021'/%3E%3Crect x='14' y='14' width='152' height='152' rx='32' fill='%231DB954' fill-opacity='0.14' stroke='%231DB954' stroke-opacity='0.35' stroke-width='3'/%3E%3Crect x='42' y='88' width='14' height='44' rx='7' fill='%231DB954'/%3E%3Crect x='67' y='54' width='14' height='78' rx='7' fill='%2322c55e'/%3E%3Crect x='92' y='72' width='14' height='60' rx='7' fill='%231DB954'/%3E%3Cpath d='M122 64l30 26-30 26V64z' fill='%2322c55e'/%3E%3C/svg%3E"
+  />
+
+  <!-- Favicon pour Microsoft Edge / onglet du navigateur -->
+  <link
+    id="favicon-link"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230b1021'/%3E%3Crect x='15' y='15' width='162' height='162' rx='34' fill='%231DB954' fill-opacity='0.14' stroke='%231DB954' stroke-opacity='0.35' stroke-width='3'/%3E%3Crect x='45' y='94' width='15' height='47' rx='7.5' fill='%231DB954'/%3E%3Crect x='71' y='58' width='15' height='83' rx='7.5' fill='%2322c55e'/%3E%3Crect x='98' y='77' width='15' height='64' rx='7.5' fill='%231DB954'/%3E%3Cpath d='M130 68l32 28-32 28V68z' fill='%2322c55e'/%3E%3C/svg%3E"
+  />
+
+  <!-- Manifeste PWA (installation sur Microsoft Edge, Chrome, Android + logo musique) -->
+  <meta name="theme-color" content="#0b1021" />
+  <link
+    id="pwa-manifest-link"
+    rel="manifest"
+    href="data:application/manifest+json,%7B%22name%22%3A%22Audio%20pulse%22%2C%22short_name%22%3A%22Audio%20pulse%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b1021%22%2C%22theme_color%22%3A%22%230b1021%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml,%253Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'42'%20fill%3D'%25230b1021'/%253E%253Crect%20x%3D'15'%20y%3D'15'%20width%3D'162'%20height%3D'162'%20rx%3D'34'%20fill%3D'%25231DB954'%20fill-opacity%3D'0.14'%20stroke%3D'%25231DB954'%20stroke-opacity%3D'0.35'%20stroke-width%3D'3'/%253E%253Crect%20x%3D'45'%20y%3D'94'%20width%3D'15'%20height%3D'47'%20rx%3D'7.5'%20fill%3D'%25231DB954'/%253E%253Crect%20x%3D'71'%20y%3D'58'%20width%3D'15'%20height%3D'83'%20rx%3D'7.5'%20fill%3D'%252322c55e'/%253E%253Crect%20x%3D'98'%20y%3D'77'%20width%3D'15'%20height%3D'64'%20rx%3D'7.5'%20fill%3D'%25231DB954'/%253E%253Cpath%20d%3D'M130%2068l32%2028-32%2028V68z'%20fill%3D'%252322c55e'/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image/svg+xml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22data:image/svg+xml,%253Csvg%20xmlns%3D'http://www.w3.org/2000/svg'%20viewBox%3D'0%200%20512%20512'%253E%253Crect%20width%3D'512'%20height%3D'512'%20rx%3D'112'%20fill%3D'%25230b1021'/%253E%253Crect%20x%3D'40'%20y%3D'40'%20width%3D'432'%20height%3D'432'%20rx%3D'90'%20fill%3D'%25231DB954'%20fill-opacity%3D'0.14'%20stroke%3D'%25231DB954'%20stroke-opacity%3D'0.35'%20stroke-width%3D'8'/%253E%253Crect%20x%3D'120'%20y%3D'250'%20width%3D'40'%20height%3D'126'%20rx%3D'20'%20fill%3D'%25231DB954'/%253E%253Crect%20x%3D'190'%20y%3D'154'%20width%3D'40'%20height%3D'222'%20rx%3D'20'%20fill%3D'%252322c55e'/%253E%253Crect%20x%3D'260'%20y%3D'205'%20width%3D'40'%20height%3D'171'%20rx%3D'20'%20fill%3D'%25231DB954'/%253E%253Cpath%20d%3D'M346%20181l86%2075-86%2075V181z'%20fill%3D'%252322c55e'/%253E%253C/svg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg+xml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D"
+  />
+
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#eef3fb',
+            surface: 'rgba(255, 255, 255, 0.72)',
+            elevated: 'rgba(255, 255, 255, 0.88)',
+            accent: '#059669',
+            violetglow: '#7c3aed',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #eef3fb;
+      --bg-surface: rgba(255, 255, 255, 0.72);
+      --bg-elevated: rgba(255, 255, 255, 0.9);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(124, 58, 237, 0.15), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.2), transparent 48%),
+        linear-gradient(180deg, #f7faff 0%, #eaf0f9 100%);
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    html.dark, html.dark body {
+      --bg-obsidian: #070b14;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-elevated: rgba(15, 23, 42, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(79, 70, 229, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 16%, rgba(124, 58, 237, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.18), transparent 50%),
+        linear-gradient(180deg, #070b14 0%, #0d1324 100%);
+      color: #f1f5f9;
+    }
+
+    input, select, textarea {
+      font-size: 16px;
+    }
+
+    /* Pilule glissante Liquid Glass */
+    .pill-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(15, 23, 42, 0.06);
+      border-radius: 9999px;
+      padding: 4px;
+      isolation: isolate;
+      transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    html.dark .pill-track {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(148, 163, 184, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(2, 6, 23, 0.45);
+    }
+
+    .pill-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(209, 250, 229, 0.85));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    html.dark .pill-thumb {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.55), rgba(6, 182, 212, 0.35));
+      border-color: rgba(129, 140, 248, 0.45);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    input, select, textarea {
+      font-size: 16px;
+    }
+
+    /* Pilule glissante Liquid Glass */
+    .pill-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px rgba(15, 23, 42, 0.06);
+      border-radius: 9999px;
+      padding: 4px;
+      isolation: isolate;
+    }
+
+    .pill-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(209, 250, 229, 0.85));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .pill-btn {
+      position: relative;
+      z-index: 1;
+      border-radius: 9999px;
+      transition: color 0.22s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Scrollbar discrète */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.16);
+      border-radius: 9999px;
+    }
+
+    /* Range slider */
+    input[type="range"].audio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].audio-slider::-webkit-slider-runnable-track {
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.14);
+    }
+    input[type="range"].audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #059669;
+      margin-top: -4.5px;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Mini-fenêtre flottante PiP */
+    #floating-pip {
+      position: fixed;
+      right: 20px;
+      bottom: 108px;
+      width: 310px;
+      max-width: calc(100vw - 32px);
+      z-index: 60;
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+    }
+
+    html.dark #floating-pip {
+      background: rgba(15, 23, 42, 0.88);
+      border-color: rgba(148, 163, 184, 0.25);
+      box-shadow: 0 22px 54px rgba(2, 6, 23, 0.65);
+    }
+
+    /* Adaptation Liquid Glass mode sombre */
+    html.dark header {
+      background-color: rgba(9, 14, 28, 0.78) !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    html.dark footer {
+      background-color: rgba(9, 14, 28, 0.84) !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
+      box-shadow: 0 -12px 32px rgba(2, 6, 23, 0.55) !important;
+    }
+    html.dark #player-drawer {
+      background-color: rgba(7, 11, 20, 0.92) !important;
+    }
+    html.dark .bg-white\/70,
+    html.dark .bg-white\/75,
+    html.dark .bg-white\/80,
+    html.dark .bg-white\/85,
+    html.dark .bg-white\/90,
+    html.dark .bg-white\/95 {
+      background-color: rgba(15, 23, 42, 0.72) !important;
+    }
+    html.dark .border-white\/80,
+    html.dark .border-white\/85,
+    html.dark .border-slate-900\/10,
+    html.dark .border-slate-900\/15 {
+      border-color: rgba(148, 163, 184, 0.2) !important;
+    }
+    html.dark .text-slate-900 {
+      color: #f8fafc !important;
+    }
+    html.dark .text-slate-800 {
+      color: #e2e8f0 !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800 {
+      color: #6ee7b7 !important;
+    }
+    html.dark input,
+    html.dark select,
+    html.dark textarea {
+      color: #f8fafc;
+    }
+    html.dark input::placeholder {
+      color: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-obsidian text-slate-900 selection:bg-emerald-500/20 selection:text-emerald-900">
+
+  <!-- Toast -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- En-tête -->
+  <header class="sticky top-0 z-30 backdrop-blur-2xl bg-white/70 border-b border-slate-900/10 shadow-[inset_0_-1px_0_rgba(255,255,255,0.7)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Marque -->
+      <div class="flex items-center gap-3 min-w-0">
+        <img id="header-logo-img" alt="Logo Audio pulse" class="w-9 h-9 rounded-2xl shadow-md shadow-emerald-500/20 shrink-0 object-cover" />
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">Audio pulse</h1>
+          <p id="edge-badge" class="text-[11px] text-emerald-700 hidden truncate font-medium">Microsoft Edge détecté • PWA prête</p>
+        </div>
+      </div>
+
+      <!-- Navigation Desktop (Pilule glissante) -->
+      <nav aria-label="Navigation principale" class="hidden md:flex">
+        <div id="desktop-nav-pill" class="pill-track" data-pill-group="nav">
+          <span class="pill-thumb" data-pill-thumb></span>
+          <button type="button" data-view="extract" class="pill-btn px-4 py-2 text-sm font-medium text-slate-900">Extraire</button>
+          <button type="button" data-view="library" class="pill-btn px-4 py-2 text-sm font-medium text-slate-600 flex items-center gap-1.5">
+            Bibliothèque
+            <span id="nav-count-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-800 font-semibold">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Actions rapides -->
+      <div class="flex items-center gap-2">
+        <button
+          id="install-pwa-btn"
+          type="button"
+          class="hidden px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          Installer l'app
+        </button>
+
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          aria-label="Basculer le mode sombre"
+          aria-pressed="false"
+          title="Mode sombre / clair"
+          class="px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-slate-900/10 text-xs sm:text-sm font-medium text-slate-800 flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+        >
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Sombre</span>
+        </button>
+
+        <button
+          id="header-pip-btn"
+          type="button"
+          title="Picture-in-Picture"
+          class="px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-slate-900/10 text-xs sm:text-sm font-medium text-slate-800 flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <rect x="11" y="11" width="9" height="7" rx="1" fill="currentColor" class="text-emerald-500/25" />
+          </svg>
+          <span class="hidden sm:inline">PiP</span>
+        </button>
+
+        <button
+          id="demo-tracks-btn"
+          type="button"
+          class="hidden sm:inline-flex px-3 py-2 rounded-xl bg-white/70 hover:bg-white border border-slate-900/10 text-xs sm:text-sm font-medium text-slate-700 transition cursor-pointer"
+        >
+          Exemples
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corps principal -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 pb-44 md:pb-32 flex gap-6">
+    <!-- Barre latérale PC -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 gap-4">
+      <div class="rounded-3xl bg-white/70 backdrop-blur-xl border border-white/85 shadow-[0_12px_32px_rgba(15,23,42,0.06)] p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Playlists</span>
+          <button id="new-playlist-btn" type="button" class="text-xs text-emerald-700 hover:text-emerald-600 font-semibold cursor-pointer">+ Nouvelle</button>
+        </div>
+        <div id="sidebar-playlists" class="flex flex-col gap-1"></div>
+      </div>
+    </aside>
+
+    <!-- Contenu -->
+    <main class="flex-1 min-w-0">
+      <!-- VUE 1 : EXTRAIRE -->
+      <section id="view-extract" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Extraire l'audio</h2>
+            <p class="text-sm text-slate-600 mt-1">Déposez des vidéos ou fichiers audio : Audio pulse ne garde que la piste audio.</p>
+          </div>
+          <button
+            id="go-library-btn"
+            type="button"
+            class="self-start sm:self-auto px-4 py-2.5 rounded-2xl bg-white/80 hover:bg-white border border-emerald-600/25 text-emerald-800 text-sm font-medium flex items-center gap-2 shadow-sm transition cursor-pointer"
+          >
+            <span>Voir la bibliothèque</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="dropzone"
+          role="button"
+          tabindex="0"
+          class="group relative rounded-3xl border-2 border-dashed border-slate-900/15 hover:border-emerald-500/70 bg-white/65 hover:bg-white/85 backdrop-blur-xl p-8 sm:p-12 text-center shadow-[0_14px_36px_rgba(15,23,42,0.06)] transition-all cursor-pointer"
+        >
+          <input id="file-input" type="file" multiple accept="video/*,audio/*,.mp4,.mov,.webm,.mkv,.mp3,.wav,.m4a,.ogg" class="hidden" />
+          <div class="max-w-lg mx-auto flex flex-col items-center gap-4">
+            <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-violet-500/20 border border-white/80 flex items-center justify-center shadow-inner">
+              <svg class="w-8 h-8 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-base sm:text-lg font-semibold text-slate-900">Glissez vos vidéos ou musiques ici</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">ou cliquez pour parcourir • MP4, MOV, WebM, MKV, MP3, WAV, M4A, OGG</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-3xl bg-white/70 backdrop-blur-xl border border-white/85 shadow-[0_10px_28px_rgba(15,23,42,0.05)] p-4">
+          <div>
+            <label for="meta-artist" class="block text-xs font-medium text-slate-600 mb-1.5">Artiste par défaut</label>
+            <input id="meta-artist" type="text" placeholder="Ex. Studio Live" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-slate-900/10 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500/60" />
+          </div>
+          <div>
+            <label for="meta-playlist" class="block text-xs font-medium text-slate-600 mb-1.5">Playlist cible</label>
+            <select id="meta-playlist" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-slate-900/10 text-slate-900 focus:outline-none focus:border-emerald-500/60"></select>
+          </div>
+          <div>
+            <label for="meta-format" class="block text-xs font-medium text-slate-600 mb-1.5">Mode d'extraction</label>
+            <select id="meta-format" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-slate-900/10 text-slate-900 focus:outline-none focus:border-emerald-500/60">
+              <option value="preserve">Audio natif / rapide</option>
+              <option value="wav">Convertir en WAV PCM</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="extraction-queue-wrap" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500">File d'extraction</h3>
+            <button id="clear-queue-btn" type="button" class="text-xs text-slate-500 hover:text-slate-900 cursor-pointer">Effacer terminés</button>
+          </div>
+          <div id="extraction-queue" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- VUE 2 : BIBLIOTHÈQUE -->
+      <section id="view-library" class="hidden space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Bibliothèque</h2>
+            <p id="library-subtitle" class="text-sm text-slate-600 mt-1">0 titre extrait</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="play-all-btn" type="button" class="px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/20 cursor-pointer">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+              Tout lire
+            </button>
+            <button id="shuffle-all-btn" type="button" class="px-4 py-2.5 rounded-full bg-white/80 hover:bg-white border border-slate-900/10 text-slate-800 font-medium text-sm cursor-pointer">
+              Aléatoire
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1 max-w-md">
+            <input id="search-input" type="search" placeholder="Rechercher un titre, artiste..." class="w-full px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-md border border-slate-900/10 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500/60" />
+          </div>
+
+          <div id="filter-pill" class="pill-track self-start sm:self-auto" data-pill-group="filter">
+            <span class="pill-thumb" data-pill-thumb></span>
+            <button type="button" data-filter="all" class="pill-btn px-4 py-1.5 text-sm font-medium text-slate-900">Tout</button>
+            <button type="button" data-filter="favorites" class="pill-btn px-4 py-1.5 text-sm font-medium text-slate-600">Favoris</button>
+            <button type="button" data-filter="video" class="pill-btn px-4 py-1.5 text-sm font-medium text-slate-600">Ex-vidéos</button>
+          </div>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-2 overflow-x-auto pb-1" id="mobile-playlists"></div>
+        <div id="tracks-container" class="space-y-2"></div>
+
+        <div id="empty-library" class="hidden rounded-3xl bg-white/70 backdrop-blur-xl border border-white/85 p-10 text-center space-y-3">
+          <h3 class="text-base font-semibold text-slate-900">Aucune musique ici pour le moment</h3>
+          <p class="text-sm text-slate-600">Passez dans l'onglet <span class="text-emerald-700 font-medium">Extraire</span> ou chargez des exemples.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Navigation Mobile (Pilule glissante) -->
+  <nav aria-label="Navigation mobile" class="md:hidden fixed bottom-[76px] left-1/2 -translate-x-1/2 z-40">
+    <div id="mobile-nav-pill" class="pill-track" data-pill-group="nav">
+      <span class="pill-thumb" data-pill-thumb></span>
+      <button type="button" data-view="extract" class="pill-btn px-4 py-2 text-xs font-semibold text-slate-900">Extraire</button>
+      <button type="button" data-view="library" class="pill-btn px-4 py-2 text-xs font-semibold text-slate-600">Biblio</button>
+    </div>
+  </nav>
+
+  <!-- Mini-lecteur persistant -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl bg-white/80 border-t border-slate-900/10 shadow-[0_-10px_30px_rgba(15,23,42,0.08)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-[76px] sm:h-20 flex items-center justify-between gap-3">
+      <div id="player-meta-trigger" class="flex items-center gap-3 min-w-0 flex-1 sm:w-1/3 sm:flex-initial cursor-pointer">
+        <div id="player-cover" class="w-12 h-12 rounded-2xl bg-white/90 border border-slate-900/10 shrink-0 flex items-center justify-center overflow-hidden"></div>
+        <div class="min-w-0">
+          <p id="player-title" class="text-sm font-semibold text-slate-900 truncate">Aucune lecture</p>
+          <p id="player-artist" class="text-xs text-slate-600 truncate">Sélectionnez un titre</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center justify-center gap-1 flex-1 max-w-xl">
+        <div class="flex items-center gap-2 sm:gap-4">
+          <button id="shuffle-btn" type="button" class="hidden sm:inline-flex p-2 rounded-full text-slate-500 hover:text-slate-900 cursor-pointer">⇄</button>
+          <button id="prev-btn" type="button" class="p-2 rounded-full text-slate-800 hover:bg-slate-900/5 cursor-pointer">⏮</button>
+          <button id="play-pause-btn" type="button" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center font-bold shadow-md shadow-emerald-600/25 cursor-pointer">
+            <span id="play-icon">▶</span>
+            <span id="pause-icon" class="hidden">❚❚</span>
+          </button>
+          <button id="next-btn" type="button" class="p-2 rounded-full text-slate-800 hover:bg-slate-900/5 cursor-pointer">⏭</button>
+          <button id="repeat-btn" type="button" class="hidden sm:inline-flex p-2 rounded-full text-slate-500 hover:text-slate-900 cursor-pointer">↻</button>
+        </div>
+        <div class="hidden sm:flex items-center gap-2 w-full">
+          <span id="current-time" class="text-[11px] text-slate-500 w-10 text-right tabular-nums">0:00</span>
+          <input id="seek-slider" type="range" min="0" max="100" value="0" step="0.1" class="audio-slider flex-1" />
+          <span id="duration-time" class="text-[11px] text-slate-500 w-10 tabular-nums">0:00</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 sm:w-1/3">
+        <canvas id="mini-wave" class="hidden xl:block w-24 h-9 rounded-xl bg-white/75 border border-slate-900/10"></canvas>
+        <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.85" class="audio-slider hidden md:block w-24" />
+        <button id="drawer-toggle-btn" type="button" class="p-2 rounded-xl bg-white/75 hover:bg-white border border-slate-900/10 text-slate-700 cursor-pointer">⌃</button>
+        <button id="player-pip-btn" type="button" class="px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-600/30 text-emerald-800 text-xs font-semibold cursor-pointer">PiP</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tiroir lecteur étendu -->
+  <div id="player-drawer" class="fixed inset-0 z-50 hidden bg-white/85 backdrop-blur-3xl flex flex-col p-5 sm:p-8 overflow-y-auto">
+    <div class="max-w-3xl w-full mx-auto flex-1 flex flex-col justify-between gap-6">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Lecture en cours</span>
+        <div class="flex items-center gap-2">
+          <button id="drawer-pip-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-600/30 text-emerald-800 text-xs font-semibold cursor-pointer">PiP</button>
+          <button id="close-drawer-btn" type="button" class="p-2 rounded-full bg-slate-900/10 text-slate-900 cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-5">
+        <div id="drawer-cover" class="w-52 h-52 sm:w-64 sm:h-64 rounded-3xl shadow-2xl border border-white/80 overflow-hidden"></div>
+        <div>
+          <h3 id="drawer-title" class="text-2xl sm:text-3xl font-bold text-slate-900">Aucune lecture</h3>
+          <p id="drawer-artist" class="text-sm text-slate-600 mt-1">—</p>
+        </div>
+        <canvas id="drawer-wave" class="w-full h-28 rounded-2xl bg-white/75 border border-slate-900/10"></canvas>
+      </div>
+
+      <div class="space-y-3">
+        <input id="drawer-seek" type="range" min="0" max="100" value="0" step="0.1" class="audio-slider w-full" />
+        <div class="flex justify-between text-xs text-slate-500 tabular-nums">
+          <span id="drawer-current">0:00</span>
+          <span id="drawer-duration">0:00</span>
+        </div>
+        <div class="flex items-center justify-center gap-6 pt-2">
+          <button id="drawer-prev" type="button" class="p-3 rounded-full bg-white/85 border border-slate-900/10 text-slate-900 cursor-pointer">⏮</button>
+          <button id="drawer-play" type="button" class="w-16 h-16 rounded-full bg-emerald-600 text-white font-bold text-lg shadow-lg shadow-emerald-600/25 cursor-pointer">▶</button>
+          <button id="drawer-next" type="button" class="p-3 rounded-full bg-white/85 border border-slate-900/10 text-slate-900 cursor-pointer">⏭</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini-fenêtre flottante PiP -->
+  <div id="floating-pip" class="hidden rounded-3xl p-4 select-none">
+    <div id="floating-pip-drag" class="flex items-center justify-between mb-3 cursor-move">
+      <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">PiP Flottant</span>
+      <button id="close-floating-pip" type="button" class="text-slate-600 hover:text-slate-900 text-xs px-2 py-0.5 rounded-lg bg-slate-900/5 cursor-pointer">Fermer</button>
+    </div>
+    <div class="flex items-center gap-3 mb-3">
+      <div id="fpip-cover" class="w-12 h-12 rounded-2xl shrink-0 overflow-hidden border border-slate-900/10"></div>
+      <div class="min-w-0">
+        <p id="fpip-title" class="text-sm font-semibold text-slate-900 truncate">Aucune lecture</p>
+        <p id="fpip-artist" class="text-xs text-slate-600 truncate">—</p>
+      </div>
+    </div>
+    <canvas id="fpip-wave" class="w-full h-10 rounded-xl bg-white/80 border border-slate-900/10 mb-3"></canvas>
+    <div class="flex items-center justify-between gap-2">
+      <button id="fpip-prev" type="button" class="p-2 rounded-xl bg-white/80 border border-slate-900/10 text-slate-900 cursor-pointer">⏮</button>
+      <button id="fpip-play" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs cursor-pointer">Lecture / Pause</button>
+      <button id="fpip-next" type="button" class="p-2 rounded-xl bg-white/80 border border-slate-900/10 text-slate-900 cursor-pointer">⏭</button>
+    </div>
+  </div>
+
+  <audio id="audio-player" preload="metadata" crossorigin="anonymous"></audio>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. PWA, LOGO ÉCRAN D'ACCUEIL & EDGE
+      // ==========================================
+      // 1. VERROUILLAGE STRICT DU ZOOM
+      // ==========================================
+      const THEME_STORAGE_KEY = 'audiopulse_theme_v1';
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#070b14' : '#eef3fb');
+        const btn = document.getElementById('theme-toggle-btn');
+        const icon = document.getElementById('theme-icon');
+        const label = document.getElementById('theme-label');
+        if (btn) btn.setAttribute('aria-pressed', String(isDark));
+        if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+        if (label) label.textContent = isDark ? 'Clair' : 'Sombre';
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+        } catch (_) {}
+        requestAnimationFrame(updateAllPills);
+      }
+
+      function initTheme() {
+        let saved = 'light';
+        try {
+          const raw = localStorage.getItem(THEME_STORAGE_KEY);
+          if (raw === 'dark' || raw === 'light') saved = raw;
+        } catch (_) {}
+        applyTheme(saved);
+      }
+
+      function lockZoom() {
+        // Bloque le pinch-to-zoom multi-touch
+        document.addEventListener(
+          'touchstart',
+          (e) => {
+            if (e.touches && e.touches.length > 1) {
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+
+        // Bloque le double-tap zoom
+        let lastTouchEnd = 0;
+        document.addEventListener(
+          'touchend',
+          (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+              e.preventDefault();
+            }
+            lastTouchEnd = now;
+          },
+          { passive: false }
+        );
+
+        // Bloque Ctrl/Cmd + molette ou +/- sur PC / Edge
+        window.addEventListener(
+          'wheel',
+          (e) => {
+            if (e.ctrlKey || e.metaKey) {
+              e.preventDefault();
+            }
+          },
+          { passive: false }
+        );
+
+        window.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) {
+            e.preventDefault();
+          }
+        });
+
+        // Safari / Edge gesture events
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+          document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+        });
+      }
+
+      // ==========================================
+      // 2. PWA, LOGO ÉCRAN D'ACCUEIL & EDGE
+      // ==========================================
+      function buildMusicPulseSvgMarkup(size, radius) {
+        const pad = Math.round(size * 0.078);
+        const innerSize = size - pad * 2;
+        const innerRadius = Math.max(8, Math.round(radius * 0.8));
+        const strokeW = Math.max(2, Math.round(size * 0.016));
+        const barW = Math.max(4, Math.round(size * 0.078));
+        const bar1X = Math.round(size * 0.234);
+        const bar2X = Math.round(size * 0.37);
+        const bar3X = Math.round(size * 0.508);
+        const baseY = Math.round(size * 0.734);
+        const h1 = Math.round(size * 0.245);
+        const h2 = Math.round(size * 0.432);
+        const h3 = Math.round(size * 0.333);
+        const triX = Math.round(size * 0.677);
+        const triTop = Math.round(size * 0.354);
+        const triMid = Math.round(size * 0.5);
+        const triBot = Math.round(size * 0.646);
+        const triRight = Math.round(size * 0.844);
+
+        return (
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">` +
+          `<rect width="${size}" height="${size}" rx="${radius}" fill="#0b1021"/>` +
+          `<rect x="${pad}" y="${pad}" width="${innerSize}" height="${innerSize}" rx="${innerRadius}" fill="#1DB954" fill-opacity="0.14" stroke="#1DB954" stroke-opacity="0.35" stroke-width="${strokeW}"/>` +
+          `<rect x="${bar1X}" y="${baseY - h1}" width="${barW}" height="${h1}" rx="${Math.round(barW / 2)}" fill="#1DB954"/>` +
+          `<rect x="${bar2X}" y="${baseY - h2}" width="${barW}" height="${h2}" rx="${Math.round(barW / 2)}" fill="#22c55e"/>` +
+          `<rect x="${bar3X}" y="${baseY - h3}" width="${barW}" height="${h3}" rx="${Math.round(barW / 2)}" fill="#1DB954"/>` +
+          `<path d="M${triX} ${triTop}l${triRight - triX} ${triMid - triTop}-${triRight - triX} ${triBot - triMid}V${triTop}z" fill="#22c55e"/>` +
+          `</svg>`
+        );
+      }
+
+      function svgToDataUri(svgMarkup) {
+        return 'data:image/svg+xml,' + encodeURIComponent(svgMarkup);
+      }
+
+      function getManifestObject(icon192Uri, icon512Uri) {
+        return {
+          name: 'Audio pulse',
+          short_name: 'Audio pulse',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#0b1021',
+          theme_color: '#0b1021',
+          icons: [
+            { src: icon192Uri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: icon512Uri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' },
+          ],
+        };
+      }
+
+      function getServiceWorkerCode() {
+        return `const CACHE_NAME = 'audio-pulse-v1';
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])));
+  self.skipWaiting();
+});
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request).catch(() => cached))
+  );
+});`;
+      }
+
+      let deferredInstallPrompt = null;
+      let generatedManifestJson = '';
+
+      function setupPWAAndEdge() {
+        const svg180 = buildMusicPulseSvgMarkup(180, 40);
+        const svg192 = buildMusicPulseSvgMarkup(192, 42);
+        const svg512 = buildMusicPulseSvgMarkup(512, 112);
+
+        const icon180Uri = svgToDataUri(svg180);
+        const icon192Uri = svgToDataUri(svg192);
+        const icon512Uri = svgToDataUri(svg512);
+
+        // Logo dans l'en-tête de l'application (identique à l'onglet, Edge et l'écran d'accueil)
+        const headerLogo = document.getElementById('header-logo-img');
+        if (headerLogo) {
+          headerLogo.src = icon192Uri;
+          headerLogo.alt = 'Logo Audio pulse';
+        }
+
+        // Synchronise apple-touch-icon et favicon avec le logo musique unifié
+        const appleIcon = document.getElementById('apple-touch-icon-link') || document.querySelector('link[rel="apple-touch-icon"]');
+        if (appleIcon) appleIcon.setAttribute('href', icon180Uri);
+
+        const favicon = document.getElementById('favicon-link') || document.querySelector('link[rel="icon"]');
+        if (favicon) {
+          favicon.setAttribute('type', 'image/svg+xml');
+          favicon.setAttribute('href', icon192Uri);
+        }
+
+        const manifestObj = getManifestObject(icon192Uri, icon512Uri);
+        generatedManifestJson = JSON.stringify(manifestObj, null, 2);
+
+        const manifestLink = document.getElementById('pwa-manifest-link') || document.querySelector('link[rel="manifest"]');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', 'data:application/manifest+json,' + encodeURIComponent(generatedManifestJson));
+        }
+
+        // Détection Microsoft Edge
+        const isEdge = /Edg\//.test(navigator.userAgent);
+        if (isEdge) {
+          document.getElementById('edge-badge').classList.remove('hidden');
+        }
+
+        // Prompt d'installation PWA
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          document.getElementById('install-pwa-btn').classList.remove('hidden');
+        });
+
+        document.getElementById('install-pwa-btn').addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+          } else {
+            showToast('Utilisez le menu d’installation de votre navigateur', 'info');
+          }
+        });
+
+        // Enregistrement Service Worker si possible (HTTPS / GitHub Pages)
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          try {
+            const swBlob = new Blob([getServiceWorkerCode()], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function copyText(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`${label} copié`, 'success');
+        } catch (_) {
+          showToast('Copie impossible', 'error');
+        }
+        ta.remove();
+      }
+
+      // ==========================================
+      // 3. ÉTAT, INDEXEDDB & AUDIO
+      // ==========================================
+      const STORAGE_META_KEY = 'audiopulse_meta_v2';
+      const DB_NAME = 'AudioPulseDB';
+      const DB_STORE = 'audioBlobs';
+
+      const state = {
+        view: 'extract',
+        filter: 'all',
+        playlist: 'all',
+        search: '',
+        tracks: [],
+        playlists: ['Tout extraire', 'Sessions Live', 'Podcasts'],
+        queueIds: [],
+        currentTrackId: null,
+        isPlaying: false,
+        shuffle: false,
+        repeat: 'off',
+        extractionQueue: [],
+        blobUrlCache: new Map(),
+      };
+
+      const audioEl = document.getElementById('audio-player');
+      let audioCtx = null;
+      let analyser = null;
+      let pipWindowRef = null;
+      let canvasPipVideo = null;
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const cls =
+          type === 'error'
+            ? 'border-rose-500/35 bg-rose-50/95 text-rose-900'
+            : type === 'success'
+            ? 'border-emerald-500/35 bg-emerald-50/95 text-emerald-900'
+            : 'border-white/90 bg-white/90 text-slate-900';
+        el.className = `px-4 py-3 rounded-2xl border backdrop-blur-xl shadow-xl text-sm font-medium ${cls}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(DB_STORE)) {
+              req.result.createObjectStore(DB_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveAudioBlob(id, blob) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put({ id, blob });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function getAudioBlob(id) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(id);
+          req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function deleteAudioBlob(id) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function persistMeta() {
+        try {
+          localStorage.setItem(
+            STORAGE_META_KEY,
+            JSON.stringify({
+              tracks: state.tracks,
+              playlists: state.playlists,
+              shuffle: state.shuffle,
+              repeat: state.repeat,
+              currentTrackId: state.currentTrackId,
+            })
+          );
+        } catch (_) {}
+      }
+
+      function loadMeta() {
+        try {
+          const raw = localStorage.getItem(STORAGE_META_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.tracks)) state.tracks = p.tracks;
+          if (Array.isArray(p.playlists) && p.playlists.length) state.playlists = p.playlists;
+          state.shuffle = Boolean(p.shuffle);
+          state.repeat = p.repeat || 'off';
+          state.currentTrackId = p.currentTrackId || null;
+        } catch (_) {}
+      }
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+      }
+
+      function formatSize(bytes) {
+        if (!bytes) return '0 Ko';
+        const u = ['o', 'Ko', 'Mo', 'Go'];
+        let i = 0;
+        let v = bytes;
+        while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+        return `${v.toFixed(i === 0 ? 0 : 1)} ${u[i]}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function generateCoverStyle(seedStr) {
+        let h = 0;
+        for (let i = 0; i < seedStr.length; i++) h = seedStr.charCodeAt(i) + ((h << 5) - h);
+        const h1 = Math.abs(h) % 360;
+        const h2 = (h1 + 135) % 360;
+        return `background: radial-gradient(circle at 25% 20%, hsla(${h1}, 82%, 56%, 0.55), transparent 60%), linear-gradient(135deg, hsl(${h1}, 45%, 18%), hsl(${h2}, 55%, 12%));`;
+      }
+
+      function renderCoverElement(container, track) {
+        if (!container) return;
+        if (!track) {
+          container.style.cssText = 'background:rgba(255,255,255,0.85);';
+          container.innerHTML = '<span class="text-xs text-emerald-700 font-bold">AP</span>';
+          return;
+        }
+        container.style.cssText = generateCoverStyle(track.id + track.title);
+        container.innerHTML = `<span class="text-xs font-bold text-white drop-shadow">${escapeHtml((track.title || 'AP').slice(0, 2).toUpperCase())}</span>`;
+      }
+
+      // Pilule glissante
+      function syncPillGroup(selector, activePredicate) {
+        document.querySelectorAll(selector).forEach((track) => {
+          const thumb = track.querySelector('[data-pill-thumb]');
+          const buttons = Array.from(track.querySelectorAll('.pill-btn'));
+          let activeBtn = null;
+          buttons.forEach((btn) => {
+            const active = activePredicate(btn);
+            if (active) activeBtn = btn;
+            btn.classList.toggle('text-slate-900', active);
+            btn.classList.toggle('text-slate-600', !active);
+          });
+          if (thumb && activeBtn) {
+            const tr = track.getBoundingClientRect();
+            const br = activeBtn.getBoundingClientRect();
+            if (br.width > 0) {
+              thumb.style.width = `${br.width}px`;
+              thumb.style.transform = `translateX(${Math.max(0, br.left - tr.left - 4)}px)`;
+            }
+          }
+        });
+      }
+
+      function updateAllPills() {
+        syncPillGroup('[data-pill-group="nav"]', (btn) => btn.dataset.view === state.view);
+        syncPillGroup('[data-pill-group="filter"]', (btn) => btn.dataset.filter === state.filter);
+      }
+
+      function setView(viewName) {
+        const targetView = viewName === 'library' ? 'library' : 'extract';
+        state.view = targetView;
+        document.getElementById('view-extract').classList.toggle('hidden', targetView !== 'extract');
+        document.getElementById('view-library').classList.toggle('hidden', targetView !== 'library');
+        updateAllPills();
+        if (targetView === 'library') renderLibrary();
+      }
+
+      // Extraction audio
+      function getMediaDuration(blob) {
+        return new Promise((resolve) => {
+          const url = URL.createObjectURL(blob);
+          const temp = document.createElement('audio');
+          temp.preload = 'metadata';
+          temp.onloadedmetadata = () => {
+            const d = Number.isFinite(temp.duration) ? temp.duration : 0;
+            URL.revokeObjectURL(url);
+            resolve(d);
+          };
+          temp.onerror = () => { URL.revokeObjectURL(url); resolve(0); };
+          temp.src = url;
+        });
+      }
+
+      function audioBufferToWavBlob(audioBuffer) {
+        const ch = Math.min(2, audioBuffer.numberOfChannels);
+        const sr = audioBuffer.sampleRate;
+        const len = audioBuffer.length * ch * 2;
+        const buf = new ArrayBuffer(44 + len);
+        const view = new DataView(buf);
+        const ws = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
+        ws(0, 'RIFF'); view.setUint32(4, 36 + len, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+        view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, ch, true);
+        view.setUint32(24, sr, true); view.setUint32(28, sr * ch * 2, true);
+        view.setUint16(32, ch * 2, true); view.setUint16(34, 16, true); ws(36, 'data'); view.setUint32(40, len, true);
+        let off = 44;
+        const chans = [];
+        for (let c = 0; c < ch; c++) chans.push(audioBuffer.getChannelData(c));
+        for (let i = 0; i < audioBuffer.length; i++) {
+          for (let c = 0; c < ch; c++) {
+            const s = Math.max(-1, Math.min(1, chans[c][i]));
+            view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+            off += 2;
+          }
+        }
+        return new Blob([buf], { type: 'audio/wav' });
+      }
+
+      async function extractAudioFromFile(file, mode) {
+        const isVideo = file.type.startsWith('video/') || /\.(mp4|mov|webm|mkv|avi)$/i.test(file.name);
+        if (mode === 'wav') {
+          const arr = await file.arrayBuffer();
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          try {
+            const decoded = await ctx.decodeAudioData(arr.slice(0));
+            return { blob: audioBufferToWavBlob(decoded), isVideo, ext: 'wav' };
+          } finally {
+            ctx.close().catch(() => {});
+          }
+        }
+        const mime = isVideo ? 'audio/mp4' : (file.type || 'audio/mpeg');
+        const blob = new Blob([await file.arrayBuffer()], { type: mime });
+        const ext = isVideo ? 'm4a' : (file.name.split('.').pop() || 'mp3').toLowerCase();
+        return { blob, isVideo, ext };
+      }
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        const artist = document.getElementById('meta-artist').value.trim() || 'Extrait local';
+        const playlist = document.getElementById('meta-playlist').value || 'Tout extraire';
+        const mode = document.getElementById('meta-format').value || 'preserve';
+        document.getElementById('extraction-queue-wrap').classList.remove('hidden');
+
+        for (const file of files) {
+          const qItem = { id: 'q_' + Date.now() + Math.random(), name: file.name, status: 'Extraction…', progress: 30 };
+          state.extractionQueue.unshift(qItem);
+          renderQueue();
+          try {
+            const { blob, isVideo, ext } = await extractAudioFromFile(file, mode);
+            qItem.progress = 80;
+            renderQueue();
+            const duration = await getMediaDuration(blob);
+            const id = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            const title = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+            await saveAudioBlob(id, blob);
+            state.tracks.unshift({ id, title, artist, playlist, favorite: false, isVideo, ext, size: blob.size, duration });
+            persistMeta();
+            qItem.status = 'Ajouté';
+            qItem.progress = 100;
+            renderQueue();
+            renderLibrary();
+            showToast(`Audio extrait : ${title}`, 'success');
+          } catch (_) {
+            qItem.status = 'Erreur';
+            qItem.progress = 100;
+            renderQueue();
+            showToast(`Erreur sur ${file.name}`, 'error');
+          }
+        }
+      }
+
+      function renderQueue() {
+        document.getElementById('extraction-queue').innerHTML = state.extractionQueue
+          .map((q) => `<div class="rounded-2xl bg-white/75 backdrop-blur-md border border-white/85 p-3.5"><div class="flex justify-between text-xs sm:text-sm"><span class="text-slate-900 font-medium truncate">${escapeHtml(q.name)}</span><span class="text-emerald-700 font-semibold">${escapeHtml(q.status)}</span></div><div class="w-full h-1.5 rounded-full bg-slate-900/10 mt-2 overflow-hidden"><div class="h-full bg-emerald-600" style="width:${q.progress}%"></div></div></div>`)
+          .join('');
+      }
+
+      async function loadDemoTracks() {
+        const demos = [
+          { title: 'Pulse d’Obsidienne', artist: 'AudioPulse Lab', playlist: 'Sessions Live', freq: 220, isVideo: true },
+          { title: 'Dérive Nocturne', artist: 'SynthWave FR', playlist: 'Podcasts', freq: 330, isVideo: false },
+          { title: 'Horizon Émeraude', artist: 'Ambient Studio', playlist: 'Sessions Live', freq: 440, isVideo: true },
+        ];
+        for (const d of demos) {
+          if (state.tracks.some((t) => t.title === d.title)) continue;
+          const sr = 22050;
+          const ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: sr });
+          const buf = ctx.createBuffer(1, sr * 3, sr);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = Math.sin((2 * Math.PI * d.freq * i) / sr) * 0.14 * Math.sin((i / data.length) * Math.PI);
+          const blob = audioBufferToWavBlob(buf);
+          ctx.close().catch(() => {});
+          const id = 'demo_' + d.freq + '_' + Date.now();
+          await saveAudioBlob(id, blob);
+          state.tracks.unshift({ id, title: d.title, artist: d.artist, playlist: d.playlist, favorite: false, isVideo: d.isVideo, ext: 'wav', size: blob.size, duration: 3 });
+        }
+        persistMeta();
+        renderLibrary();
+        setView('library');
+        showToast('Exemples ajoutés', 'success');
+      }
+
+      function renderPlaylists() {
+        document.getElementById('meta-playlist').innerHTML = state.playlists.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        const all = ['all', ...state.playlists];
+        const mk = (p, mob) => {
+          const active = state.playlist === p;
+          const label = p === 'all' ? 'Toutes les pistes' : p;
+          return mob
+            ? `<button type="button" data-playlist="${escapeHtml(p)}" class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${active ? 'bg-white/95 text-emerald-800 border border-emerald-500/40 shadow-sm' : 'bg-white/65 text-slate-600 border border-white/80'}">${escapeHtml(label)}</button>`
+            : `<button type="button" data-playlist="${escapeHtml(p)}" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium cursor-pointer ${active ? 'bg-white/95 text-emerald-800 border border-emerald-500/35 shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'}">${escapeHtml(label)}</button>`;
+        };
+        document.getElementById('sidebar-playlists').innerHTML = all.map((p) => mk(p, false)).join('');
+        document.getElementById('mobile-playlists').innerHTML = all.map((p) => mk(p, true)).join('');
+        document.querySelectorAll('[data-playlist]').forEach((b) => b.addEventListener('click', () => { state.playlist = b.dataset.playlist; renderPlaylists(); renderLibrary(); }));
+      }
+
+      function getFilteredTracks() {
+        const q = state.search.trim().toLowerCase();
+        return state.tracks.filter((t) => {
+          if (state.filter === 'favorites' && !t.favorite) return false;
+          if (state.filter === 'video' && !t.isVideo) return false;
+          if (state.playlist !== 'all' && t.playlist !== state.playlist) return false;
+          if (q && !`${t.title} ${t.artist} ${t.playlist}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
+
+      function renderLibrary() {
+        const count = state.tracks.length;
+        document.getElementById('nav-count-badge').textContent = String(count);
+        document.getElementById('library-subtitle').textContent = `${count} titre${count > 1 ? 's' : ''} extrait${count > 1 ? 's' : ''}`;
+        const list = getFilteredTracks();
+        const container = document.getElementById('tracks-container');
+        const empty = document.getElementById('empty-library');
+        if (!list.length) { container.innerHTML = ''; empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+        container.innerHTML = list.map((t, i) => {
+          const cur = t.id === state.currentTrackId;
+          return `<div class="rounded-2xl ${cur ? 'bg-white/95 border-emerald-500/45 shadow-md' : 'bg-white/70 hover:bg-white/90 border-white/85'} backdrop-blur-md border px-3.5 py-2.5 flex items-center gap-3 transition">
+            <button type="button" data-play-id="${t.id}" class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-semibold text-xs text-white cursor-pointer" style="${generateCoverStyle(t.id + t.title)}">${cur && state.isPlaying ? '❚❚' : i + 1}</button>
+            <div class="min-w-0 flex-1 cursor-pointer" data-play-id="${t.id}">
+              <p class="text-sm font-semibold ${cur ? 'text-emerald-800' : 'text-slate-900'} truncate">${escapeHtml(t.title)}</p>
+              <p class="text-xs text-slate-600 truncate">${escapeHtml(t.artist)} • ${escapeHtml(t.playlist)}</p>
+            </div>
+            <span class="hidden sm:inline text-xs text-slate-500 tabular-nums">${formatTime(t.duration)}</span>
+            <button type="button" data-fav-id="${t.id}" class="p-2 rounded-xl ${t.favorite ? 'text-rose-500' : 'text-slate-400 hover:text-slate-700'} cursor-pointer">♥</button>
+            <button type="button" data-del-id="${t.id}" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 cursor-pointer">✕</button>
+          </div>`;
+        }).join('');
+        container.querySelectorAll('[data-play-id]').forEach((el) => el.addEventListener('click', () => playTrackById(el.dataset.playId, list.map((x) => x.id))));
+        container.querySelectorAll('[data-fav-id]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const tr = state.tracks.find((x) => x.id === b.dataset.favId); if (tr) { tr.favorite = !tr.favorite; persistMeta(); renderLibrary(); } }));
+        container.querySelectorAll('[data-del-id]').forEach((b) => b.addEventListener('click', async (e) => { e.stopPropagation(); const id = b.dataset.delId; state.tracks = state.tracks.filter((x) => x.id !== id); await deleteAudioBlob(id); persistMeta(); renderLibrary(); }));
+      }
+
+      function setupAnalyser() {
+        if (audioCtx) return;
+        try {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          audioCtx.createMediaElementSource(audioEl).connect(analyser);
+          analyser.connect(audioCtx.destination);
+        } catch (_) {}
+      }
+
+      async function playTrackById(trackId, customQueue) {
+        const track = state.tracks.find((t) => t.id === trackId);
+        if (!track) return;
+        if (Array.isArray(customQueue) && customQueue.length) state.queueIds = customQueue;
+        if (state.currentTrackId === trackId && audioEl.src) {
+          audioEl.paused ? audioEl.play() : audioEl.pause();
+          return;
+        }
+        const blob = await getAudioBlob(trackId);
+        if (!blob) return showToast('Audio introuvable', 'error');
+        let url = state.blobUrlCache.get(trackId);
+        if (!url) { url = URL.createObjectURL(blob); state.blobUrlCache.set(trackId, url); }
+        state.currentTrackId = trackId;
+        audioEl.src = url;
+        setupAnalyser();
+        if (audioCtx && audioCtx.state === 'suspended') await audioCtx.resume();
+        await audioEl.play().catch(() => {});
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist, album: track.playlist });
+            navigator.mediaSession.setActionHandler('play', () => audioEl.play());
+            navigator.mediaSession.setActionHandler('pause', () => audioEl.pause());
+            navigator.mediaSession.setActionHandler('nexttrack', playNext);
+            navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+          } catch (_) {}
+        }
+        persistMeta();
+        syncPlayerUI();
+        renderLibrary();
+      }
+
+      function playNext() {
+        const list = state.queueIds.length ? state.queueIds : state.tracks.map((t) => t.id);
+        if (!list.length) return;
+        const nextId = state.shuffle ? list[Math.floor(Math.random() * list.length)] : list[(list.indexOf(state.currentTrackId) + 1) % list.length];
+        playTrackById(nextId);
+      }
+
+      function playPrev() {
+        if (audioEl.currentTime > 3) { audioEl.currentTime = 0; return; }
+        const list = state.queueIds.length ? state.queueIds : state.tracks.map((t) => t.id);
+        if (!list.length) return;
+        playTrackById(list[(list.indexOf(state.currentTrackId) - 1 + list.length) % list.length]);
+      }
+
+      function syncPlayerUI() {
+        const track = state.tracks.find((t) => t.id === state.currentTrackId) || null;
+        const title = track ? track.title : 'Aucune lecture';
+        const artist = track ? track.artist : 'Sélectionnez un titre';
+        ['player-title', 'drawer-title', 'fpip-title'].forEach((id) => (document.getElementById(id).textContent = title));
+        ['player-artist', 'drawer-artist', 'fpip-artist'].forEach((id) => (document.getElementById(id).textContent = artist));
+        ['player-cover', 'drawer-cover', 'fpip-cover'].forEach((id) => renderCoverElement(document.getElementById(id), track));
+        document.getElementById('play-icon').classList.toggle('hidden', state.isPlaying);
+        document.getElementById('pause-icon').classList.toggle('hidden', !state.isPlaying);
+        if (pipWindowRef && !pipWindowRef.closed) {
+          const pt = pipWindowRef.document.getElementById('pip-t');
+          const pp = pipWindowRef.document.getElementById('pip-p');
+          if (pt) pt.textContent = title;
+          if (pp) pp.textContent = state.isPlaying ? 'Pause' : 'Lecture';
+        }
+      }
+
+      function drawWave(canvas) {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const bars = 26;
+        const gap = 3;
+        const bw = Math.max(2, (w - gap * (bars - 1)) / bars);
+        let freq = null;
+        if (analyser && state.isPlaying) { freq = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(freq); }
+        for (let i = 0; i < bars; i++) {
+          const norm = freq ? Math.max(0.12, freq[i % freq.length] / 255) : (state.isPlaying ? 0.25 + 0.45 * Math.abs(Math.sin(performance.now() * 0.004 + i * 0.5)) : 0.14);
+          const bh = Math.max(4, norm * (h - 8));
+          ctx.fillStyle = '#10b981';
+          ctx.beginPath();
+          ctx.roundRect(i * (bw + gap), (h - bh) / 2, bw, bh, 3);
+          ctx.fill();
+        }
+      }
+
+      function animateWaves() {
+        const mini = document.getElementById('mini-wave');
+        const drawer = document.getElementById('drawer-wave');
+        const fpip = document.getElementById('fpip-wave');
+        if (mini && (mini.width !== mini.clientWidth || mini.height !== mini.clientHeight)) { mini.width = mini.clientWidth || 96; mini.height = mini.clientHeight || 36; }
+        if (drawer && (drawer.width !== drawer.clientWidth || drawer.height !== drawer.clientHeight)) { drawer.width = drawer.clientWidth || 500; drawer.height = drawer.clientHeight || 112; }
+        if (fpip && (fpip.width !== fpip.clientWidth || fpip.height !== fpip.clientHeight)) { fpip.width = fpip.clientWidth || 270; fpip.height = fpip.clientHeight || 40; }
+        drawWave(mini);
+        if (!document.getElementById('player-drawer').classList.contains('hidden')) drawWave(drawer);
+        if (!document.getElementById('floating-pip').classList.contains('hidden')) drawWave(fpip);
+        requestAnimationFrame(animateWaves);
+      }
+
+      async function openPictureInPicture() {
+        if ('documentPictureInPicture' in window && typeof window.documentPictureInPicture.requestWindow === 'function') {
+          try {
+            const win = await window.documentPictureInPicture.requestWindow({ width: 340, height: 170 });
+            pipWindowRef = win;
+            const tr = state.tracks.find((x) => x.id === state.currentTrackId);
+            win.document.body.style.cssText = 'margin:0;padding:16px;background:#090b10;color:#fff;font-family:Inter,sans-serif;display:flex;flex-direction:column;justify-content:space-between;height:100vh;box-sizing:border-box;';
+            win.document.body.innerHTML = `<div><div style="font-size:11px;color:#34d399;font-weight:700;">AUDIO PULSE PiP</div><div id="pip-t" style="font-size:16px;font-weight:700;margin-top:4px;">${escapeHtml(tr ? tr.title : 'Aucune lecture')}</div></div><div style="display:flex;gap:8px;"><button id="pip-prev" style="flex:1;padding:10px;border-radius:12px;background:#181e29;color:#fff;border:none;cursor:pointer;">Prev</button><button id="pip-p" style="flex:2;padding:10px;border-radius:12px;background:#10b981;color:#090b10;font-weight:700;border:none;cursor:pointer;">${state.isPlaying ? 'Pause' : 'Lecture'}</button><button id="pip-next" style="flex:1;padding:10px;border-radius:12px;background:#181e29;color:#fff;border:none;cursor:pointer;">Next</button></div>`;
+            win.document.getElementById('pip-p').onclick = () => { if (!state.currentTrackId && state.tracks[0]) playTrackById(state.tracks[0].id); else audioEl.paused ? audioEl.play() : audioEl.pause(); };
+            win.document.getElementById('pip-prev').onclick = playPrev;
+            win.document.getElementById('pip-next').onclick = playNext;
+            return;
+          } catch (_) {}
+        }
+        if (document.pictureInPictureEnabled) {
+          try {
+            const c = document.createElement('canvas'); c.width = 400; c.height = 160;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#090b10'; ctx.fillRect(0, 0, 400, 160);
+            ctx.fillStyle = '#10b981'; ctx.font = 'bold 24px Inter,sans-serif'; ctx.fillText('Audio pulse PiP', 24, 80);
+            if (!canvasPipVideo) { canvasPipVideo = document.createElement('video'); canvasPipVideo.muted = true; canvasPipVideo.autoplay = true; }
+            canvasPipVideo.srcObject = c.captureStream(5);
+            await canvasPipVideo.play();
+            await canvasPipVideo.requestPictureInPicture();
+            return;
+          } catch (_) {}
+        }
+        document.getElementById('floating-pip').classList.toggle('hidden');
+        syncPlayerUI();
+      }
+
+      // Drag PiP flottant
+      (function () {
+        const box = document.getElementById('floating-pip');
+        const h = document.getElementById('floating-pip-drag');
+        let drag = false, ox = 0, oy = 0;
+        h.addEventListener('pointerdown', (e) => { drag = true; const r = box.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; box.style.right = 'auto'; box.style.bottom = 'auto'; });
+        window.addEventListener('pointermove', (e) => { if (!drag) return; box.style.left = `${Math.max(8, e.clientX - ox)}px`; box.style.top = `${Math.max(8, e.clientY - oy)}px`; });
+        window.addEventListener('pointerup', () => { drag = false; });
+      })();
+
+      function bindEvents() {
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+          applyTheme(next);
+        });
+
+        document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+        document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => { state.filter = b.dataset.filter; updateAllPills(); renderLibrary(); }));
+        document.getElementById('go-library-btn').addEventListener('click', () => setView('library'));
+        document.getElementById('demo-tracks-btn').addEventListener('click', loadDemoTracks);
+
+        const dz = document.getElementById('dropzone');
+        const fi = document.getElementById('file-input');
+        dz.addEventListener('click', () => fi.click());
+        dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('border-emerald-400'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('border-emerald-400'));
+        dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('border-emerald-400'); handleFiles(e.dataTransfer.files); });
+        fi.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        document.getElementById('clear-queue-btn').addEventListener('click', () => { state.extractionQueue = state.extractionQueue.filter((q) => q.progress < 100); renderQueue(); });
+        document.getElementById('search-input').addEventListener('input', (e) => { state.search = e.target.value; renderLibrary(); });
+        document.getElementById('new-playlist-btn').addEventListener('click', () => { state.playlists.push(`Playlist ${state.playlists.length + 1}`); persistMeta(); renderPlaylists(); });
+        document.getElementById('play-all-btn').addEventListener('click', () => { const l = getFilteredTracks(); if (l.length) playTrackById(l[0].id, l.map((t) => t.id)); });
+        document.getElementById('shuffle-all-btn').addEventListener('click', () => { const l = getFilteredTracks(); if (l.length) { state.shuffle = true; playTrackById(l[Math.floor(Math.random() * l.length)].id, l.map((t) => t.id)); } });
+
+        const togglePlay = () => { if (!state.currentTrackId && state.tracks.length) return playTrackById(state.tracks[0].id); if (audioEl.src) audioEl.paused ? audioEl.play() : audioEl.pause(); };
+        ['play-pause-btn', 'drawer-play', 'fpip-play'].forEach((id) => document.getElementById(id).addEventListener('click', togglePlay));
+        ['next-btn', 'drawer-next', 'fpip-next'].forEach((id) => document.getElementById(id).addEventListener('click', playNext));
+        ['prev-btn', 'drawer-prev', 'fpip-prev'].forEach((id) => document.getElementById(id).addEventListener('click', playPrev));
+
+        document.getElementById('shuffle-btn').addEventListener('click', () => { state.shuffle = !state.shuffle; persistMeta(); });
+        document.getElementById('repeat-btn').addEventListener('click', () => { state.repeat = state.repeat === 'off' ? 'all' : state.repeat === 'all' ? 'one' : 'off'; persistMeta(); });
+        document.getElementById('volume-slider').addEventListener('input', (e) => { audioEl.volume = parseFloat(e.target.value); });
+
+        const s1 = document.getElementById('seek-slider');
+        const s2 = document.getElementById('drawer-seek');
+        const onSeek = (v) => { if (audioEl.duration > 0) audioEl.currentTime = (v / 100) * audioEl.duration; };
+        s1.addEventListener('input', (e) => onSeek(parseFloat(e.target.value)));
+        s2.addEventListener('input', (e) => onSeek(parseFloat(e.target.value)));
+
+        audioEl.addEventListener('play', () => { state.isPlaying = true; syncPlayerUI(); renderLibrary(); });
+        audioEl.addEventListener('pause', () => { state.isPlaying = false; syncPlayerUI(); renderLibrary(); });
+        audioEl.addEventListener('timeupdate', () => {
+          const cur = audioEl.currentTime || 0, dur = audioEl.duration || 0, pct = dur > 0 ? (cur / dur) * 100 : 0;
+          s1.value = String(pct); s2.value = String(pct);
+          document.getElementById('current-time').textContent = formatTime(cur);
+          document.getElementById('duration-time').textContent = formatTime(dur);
+          document.getElementById('drawer-current').textContent = formatTime(cur);
+          document.getElementById('drawer-duration').textContent = formatTime(dur);
+        });
+        audioEl.addEventListener('ended', () => { if (state.repeat === 'one') { audioEl.currentTime = 0; audioEl.play(); } else playNext(); });
+
+        const drawer = document.getElementById('player-drawer');
+        document.getElementById('drawer-toggle-btn').addEventListener('click', () => drawer.classList.remove('hidden'));
+        document.getElementById('player-meta-trigger').addEventListener('click', () => drawer.classList.remove('hidden'));
+        document.getElementById('close-drawer-btn').addEventListener('click', () => drawer.classList.add('hidden'));
+
+        ['header-pip-btn', 'player-pip-btn', 'drawer-pip-btn'].forEach((id) => document.getElementById(id).addEventListener('click', openPictureInPicture));
+        document.getElementById('close-floating-pip').addEventListener('click', () => document.getElementById('floating-pip').classList.add('hidden'));
+
+        window.addEventListener('resize', updateAllPills);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        lockZoom();
+        setupPWAAndEdge();
+        loadMeta();
+        renderPlaylists();
+        renderLibrary();
+        syncPlayerUI();
+        bindEvents();
+        requestAnimationFrame(updateAllPills);
+        requestAnimationFrame(animateWaves);
+      });
+    })();
+  </script>
+</body>
+</html>
