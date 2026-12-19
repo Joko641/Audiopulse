@@ -981,6 +981,83 @@ self.addEventListener('fetch', (event) => {
         } catch (_) {}
       }
 
+      function persistMeta() {
+        try {
+          localStorage.setItem(
+            STORAGE_META_KEY,
+            JSON.stringify({
+              tracks: state.tracks,
+              playlists: state.playlists,
+              shuffle: state.shuffle,
+              repeat: state.repeat,
+              currentTrackId: state.currentTrackId,
+            })
+          );
+        } catch (_) {}
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        const palette =
+          type === 'success'
+            ? 'bg-emerald-600 text-white border-emerald-400/40'
+            : type === 'error'
+              ? 'bg-rose-600 text-white border-rose-400/40'
+              : 'bg-slate-900/90 text-white border-white/15';
+        el.className = `pointer-events-auto rounded-2xl border px-4 py-2.5 text-xs sm:text-sm font-medium shadow-lg backdrop-blur-xl transition-opacity duration-300 ${palette}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      function openAudioDb() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB indisponible'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveAudioBlob(id, blob) {
+        const db = await openAudioDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(blob, id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function getAudioBlob(id) {
+        const db = await openAudioDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function deleteAudioBlob(id) {
+        const db = await openAudioDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
       function formatTime(sec) {
         if (!Number.isFinite(sec) || sec < 0) return '0:00';
         const m = Math.floor(sec / 60);
@@ -1397,6 +1474,13 @@ self.addEventListener('fetch', (event) => {
 
         document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
         document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => { state.filter = b.dataset.filter; updateAllPills(); renderLibrary(); }));
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+          });
+        }
         document.getElementById('go-library-btn').addEventListener('click', () => setView('library'));
         document.getElementById('demo-tracks-btn').addEventListener('click', loadDemoTracks);
 
