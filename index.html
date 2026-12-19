@@ -89,6 +89,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100dvh;
       background-color: var(--bg-obsidian);
       background-image:
         radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.18), transparent 42%),
@@ -325,7 +326,7 @@
   <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
 
   <!-- En-tête -->
-  <header class="sticky top-0 z-30 backdrop-blur-2xl bg-white/70 border-b border-slate-900/10 shadow-[inset_0_-1px_0_rgba(255,255,255,0.7)]">
+  <header class="sticky top-0 z-30 backdrop-blur-2xl bg-white/70 border-b border-slate-900/10 shadow-[inset_0_-1px_0_rgba(255,255,255,0.7)] pt-[env(safe-area-inset-top)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Marque -->
       <div class="flex items-center gap-3 min-w-0">
@@ -522,7 +523,7 @@
   </div>
 
   <!-- Navigation Mobile (Pilule glissante) -->
-  <nav aria-label="Navigation mobile" class="md:hidden fixed bottom-[76px] left-1/2 -translate-x-1/2 z-40">
+  <nav aria-label="Navigation mobile" class="md:hidden fixed bottom-[calc(76px+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-40">
     <div id="mobile-nav-pill" class="pill-track" data-pill-group="nav">
       <span class="pill-thumb" data-pill-thumb></span>
       <button type="button" data-view="extract" class="pill-btn px-4 py-2 text-xs font-semibold text-slate-900">Extraire</button>
@@ -531,7 +532,7 @@
   </nav>
 
   <!-- Mini-lecteur persistant -->
-  <footer class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl bg-white/80 border-t border-slate-900/10 shadow-[0_-10px_30px_rgba(15,23,42,0.08)]">
+  <footer class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl bg-white/80 border-t border-slate-900/10 shadow-[0_-10px_30px_rgba(15,23,42,0.08)] pb-[env(safe-area-inset-bottom)]">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-[76px] sm:h-20 flex items-center justify-between gap-3">
       <div id="player-meta-trigger" class="flex items-center gap-3 min-w-0 flex-1 sm:w-1/3 sm:flex-initial cursor-pointer">
         <div id="player-cover" class="w-12 h-12 rounded-2xl bg-white/90 border border-slate-900/10 shrink-0 flex items-center justify-center overflow-hidden"></div>
@@ -624,7 +625,7 @@
     </div>
   </div>
 
-  <audio id="audio-player" preload="metadata" crossorigin="anonymous"></audio>
+  <audio id="audio-player" preload="auto" playsinline webkit-playsinline crossorigin="anonymous"></audio>
 
   <script>
     (function () {
@@ -1276,11 +1277,24 @@ self.addEventListener('fetch', (event) => {
         await audioEl.play().catch(() => {});
         if ('mediaSession' in navigator) {
           try {
-            navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist, album: track.playlist });
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: track.title,
+              artist: track.artist,
+              album: track.playlist,
+              artwork: [
+                { src: svgToDataUri(buildMusicPulseSvgMarkup(192, 42)), sizes: '192x192', type: 'image/svg+xml' },
+                { src: svgToDataUri(buildMusicPulseSvgMarkup(512, 112)), sizes: '512x512', type: 'image/svg+xml' },
+              ],
+            });
             navigator.mediaSession.setActionHandler('play', () => audioEl.play());
             navigator.mediaSession.setActionHandler('pause', () => audioEl.pause());
             navigator.mediaSession.setActionHandler('nexttrack', playNext);
             navigator.mediaSession.setActionHandler('previoustrack', playPrev);
+            navigator.mediaSession.setActionHandler('seekto', (details) => {
+              if (typeof details.seekTime === 'number' && Number.isFinite(audioEl.duration)) {
+                audioEl.currentTime = Math.max(0, Math.min(audioEl.duration, details.seekTime));
+              }
+            });
           } catch (_) {}
         }
         persistMeta();
@@ -1311,6 +1325,11 @@ self.addEventListener('fetch', (event) => {
         ['player-cover', 'drawer-cover', 'fpip-cover'].forEach((id) => renderCoverElement(document.getElementById(id), track));
         document.getElementById('play-icon').classList.toggle('hidden', state.isPlaying);
         document.getElementById('pause-icon').classList.toggle('hidden', !state.isPlaying);
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.playbackState = state.isPlaying ? 'playing' : (state.currentTrackId ? 'paused' : 'none');
+          } catch (_) {}
+        }
         if (pipWindowRef && !pipWindowRef.closed) {
           const pt = pipWindowRef.document.getElementById('pip-t');
           const pp = pipWindowRef.document.getElementById('pip-p');
@@ -1443,8 +1462,21 @@ self.addEventListener('fetch', (event) => {
           document.getElementById('duration-time').textContent = formatTime(dur);
           document.getElementById('drawer-current').textContent = formatTime(cur);
           document.getElementById('drawer-duration').textContent = formatTime(dur);
+          if ('mediaSession' in navigator && typeof navigator.mediaSession.setPositionState === 'function' && dur > 0) {
+            try {
+              navigator.mediaSession.setPositionState({ duration: dur, playbackRate: audioEl.playbackRate || 1, position: Math.min(cur, dur) });
+            } catch (_) {}
+          }
         });
         audioEl.addEventListener('ended', () => { if (state.repeat === 'one') { audioEl.currentTime = 0; audioEl.play(); } else playNext(); });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && state.isPlaying && audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          if (document.visibilityState === 'visible') {
+            updateAllPills();
+          }
+        });
 
         const drawer = document.getElementById('player-drawer');
         document.getElementById('drawer-toggle-btn').addEventListener('click', () => drawer.classList.remove('hidden'));
